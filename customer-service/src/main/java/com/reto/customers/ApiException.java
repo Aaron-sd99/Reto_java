@@ -1,0 +1,3 @@
+package com.reto.customers; import org.springframework.http.*; import org.springframework.web.bind.annotation.*; import java.time.*; import java.util.*;
+class NotFoundException extends RuntimeException { NotFoundException(String m){super(m);} }
+@RestControllerAdvice class ApiException { @ExceptionHandler(NotFoundException.class) ResponseEntity<?> nf(NotFoundException e){return ResponseEntity.status(404).body(Map.of("timestamp",Instant.now(),"message",e.getMessage()));} @ExceptionHandler(Exception.class) ResponseEntity<?> ex(Exception e){return ResponseEntity.badRequest().body(Map.of("timestamp",Instant.now(),"message",e.getMessage()));} }

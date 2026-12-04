@@ -1,0 +1,2 @@
+package com.reto.customers; import org.springframework.amqp.core.*; import org.springframework.context.annotation.*; import org.springframework.amqp.support.converter.*;
+@Configuration class RabbitConfig { static final String EXCHANGE="banking.events", KEY="customer.changed"; @Bean TopicExchange exchange(){return new TopicExchange(EXCHANGE);} @Bean MessageConverter converter(){return new Jackson2JsonMessageConverter();} }

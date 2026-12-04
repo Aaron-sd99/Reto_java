@@ -1,0 +1,1 @@
+package com.reto.customers; import org.junit.jupiter.api.*; import static org.junit.jupiter.api.Assertions.*; class CustomerDomainTest { @Test void customerInheritsPersonData(){Customer c=new Customer();c.setName("Jose Lema");c.setIdentification("0101");c.setActive(true);assertEquals("Jose Lema",c.getName());assertTrue(c.getActive());} }

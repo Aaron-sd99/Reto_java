@@ -1,0 +1,4 @@
+CREATE TABLE customers (customer_id BIGSERIAL PRIMARY KEY, name VARCHAR(120) NOT NULL, gender VARCHAR(30), age INT, identification VARCHAR(50) UNIQUE NOT NULL, address VARCHAR(200), phone VARCHAR(30), password VARCHAR(120) NOT NULL, active BOOLEAN NOT NULL);
+CREATE TABLE customer_snapshot (customer_id BIGINT PRIMARY KEY, name VARCHAR(120), active BOOLEAN NOT NULL);
+CREATE TABLE accounts (id BIGSERIAL PRIMARY KEY, account_number VARCHAR(30) UNIQUE NOT NULL, account_type VARCHAR(30) NOT NULL, initial_balance NUMERIC(19,2) NOT NULL, current_balance NUMERIC(19,2) NOT NULL, active BOOLEAN NOT NULL, customer_id BIGINT NOT NULL);
+CREATE TABLE movements (id BIGSERIAL PRIMARY KEY, account_id BIGINT NOT NULL REFERENCES accounts(id), date TIMESTAMP NOT NULL, movement_type VARCHAR(20) NOT NULL, amount NUMERIC(19,2) NOT NULL, balance NUMERIC(19,2) NOT NULL);
